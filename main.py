@@ -1,12 +1,15 @@
-"""Entry for make.fun contest: One Packet, One Genius Upgrade."""
+"""Print the contest title and preserve the entry exactly as written."""
 
-ENTRY = 'Add a tiny second chamber of freeze-dried lemon and smoked salt that you tear open last, so the final bite tastes like the dish just got a plot twist.'
+from pathlib import Path
+import sys
+
+TITLE = "One Packet, One Genius Upgrade"
 
 
 def main() -> None:
-    print("One Packet, One Genius Upgrade")
-    print("-" * 30)
-    print(ENTRY)
+    entry = Path(__file__).with_name("entry.txt").read_bytes()
+    print(TITLE, "-" * len(TITLE), sep="\n", flush=True)
+    sys.stdout.buffer.write(entry)
 
 
 if __name__ == "__main__":
