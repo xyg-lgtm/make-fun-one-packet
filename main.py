@@ -1,15 +1,18 @@
-"""Print the contest title and preserve the entry exactly as written."""
-
 from pathlib import Path
-import sys
-
-TITLE = "One Packet, One Genius Upgrade"
 
 
-def main() -> None:
-    entry = Path(__file__).with_name("entry.txt").read_bytes()
-    print(TITLE, "-" * len(TITLE), sep="\n", flush=True)
-    sys.stdout.buffer.write(entry)
+def main():
+    entry = Path(__file__).with_name("entry.txt").read_text(encoding="utf-8")
+    print("One Packet, One Genius Upgrade")
+    print("Save the zing for last.")
+    print(entry, end="", flush=True)
+
+    output = Path("/output/entry.txt")
+    try:
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(entry, encoding="utf-8")
+    except OSError as error:
+        print(f"Warning: Could not write {output} ({error})")
 
 
 if __name__ == "__main__":
