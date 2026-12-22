@@ -4,6 +4,8 @@ ENTRY = 'Add a tiny second chamber of freeze-dried lemon and smoked salt that yo
 
 
 def main() -> None:
+    print("One Packet, One Genius Upgrade")
+    print("-" * 30)
     print(ENTRY)
 
 
